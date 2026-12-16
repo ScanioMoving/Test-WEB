@@ -200,7 +200,7 @@ export default function StoragePage() {
                   className="text-[14px] md:text-[15px] font-medium leading-[1.65]"
                   style={{ color: "#0A1628" }}
                 >
-                  Scanio Moving and Storage
+                  Scanio Moving &amp; Storage
                 </p>
                 <p
                   className="text-[14px] md:text-[15px] font-normal leading-[1.65]"

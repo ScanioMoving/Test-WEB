@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 
-const portalLinks = [
+export const portalLinks = [
   { label: "Designer Portal", href: "https://designers.scaniomoving.com" },
   { label: "Storage Portal", href: "https://storage.scaniomoving.com" },
 ];

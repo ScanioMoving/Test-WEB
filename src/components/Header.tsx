@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronDown } from "lucide-react";
-import HeaderPortalLinks from "@/components/HeaderPortalLinks";
+import { Menu, X, ChevronDown, ExternalLink } from "lucide-react";
+import HeaderPortalLinks, { portalLinks } from "@/components/HeaderPortalLinks";
 import { COMPANY, TEL_HREF } from "@/lib/contact";
 
 const serviceItems = [
@@ -116,7 +116,7 @@ export default function Header() {
             {mobileOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
 
-          <div className="col-span-2 flex items-center justify-center gap-4 whitespace-nowrap xl:gap-6 2xl:gap-10">
+          <div className="hidden lg:flex items-center justify-center gap-4 whitespace-nowrap xl:gap-6 2xl:gap-10">
             <Link
               href="/about"
               className="hidden text-[14px] tracking-[0.08em] uppercase font-bold hover:opacity-80 transition-opacity duration-300 lg:block xl:text-[17px] xl:tracking-[0.15em]"
@@ -229,6 +229,20 @@ export default function Header() {
             >
               About Us
             </Link>
+            {portalLinks.map(({ label, href }) => (
+              <a
+                key={href}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 py-3 text-[15px] tracking-[0.1em] uppercase font-medium"
+                style={{ color: "white" }}
+                onClick={() => setMobileOpen(false)}
+              >
+                {label}
+                <ExternalLink size={13} className="opacity-60" aria-hidden="true" />
+              </a>
+            ))}
             <div>
               <button
                 className="flex items-center justify-between w-full py-3 text-[15px] tracking-[0.1em] uppercase font-medium"
